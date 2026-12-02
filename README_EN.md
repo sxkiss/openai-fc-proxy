@@ -60,7 +60,14 @@ Any inbound protocol             Universal engine                  Any upstream 
 docker compose up -d
 ```
 
-Listens on port `3003`.
+The image is built by this repo's CI and pushed to GHCR. Compose defaults to the Nanjing University domestic mirror (`ghcr.nju.edu.cn`) — no login needed to pull. Listens on port `3003` (host-mapped to `4200`).
+
+```bash
+# Overseas / official registry
+FCP_IMAGE=ghcr.io/sxkiss/openai-fc-proxy:latest docker compose up -d
+```
+
+> **Image visibility**: GHCR package visibility is separate from the repo. The maintainer must do a one-time switch in Package Settings → Danger Zone → Change visibility → Public; CI pushes stay public afterwards.
 
 ### Native Node.js
 

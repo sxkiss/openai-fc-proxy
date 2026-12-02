@@ -60,7 +60,14 @@
 docker compose up -d
 ```
 
-服务监听 `3003` 端口。
+容器镜像由本仓库 CI 自动构建并推送到 GHCR，compose 默认走南京大学国内加速源（`ghcr.nju.edu.cn`），无需登录即可拉取。服务监听 `3003` 端口（宿主机映射 `4200`）。
+
+```bash
+# 海外/官方源
+FCP_IMAGE=ghcr.io/sxkiss/openai-fc-proxy:latest docker compose up -d
+```
+
+> **镜像公开**：GHCR 包可见性与仓库独立，首次需维护者在包 Settings → Danger Zone → Change visibility → Public 做一次性切换，之后 CI 推送会保持公开。
 
 ### 原生 Node.js
 

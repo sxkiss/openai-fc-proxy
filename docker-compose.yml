@@ -1,6 +1,9 @@
+# 镜像由 git 仓库（github.com/sxkiss/openai-fc-proxy）远端 CI 构建推送到 ghcr。
+# 默认走南京大学 ghcr 加速源（国内直连），无需登录即可拉公开镜像；
+# 海外/需要官方源时：FCP_IMAGE=ghcr.io/sxkiss/openai-fc-proxy:latest docker compose up -d
 services:
   fc-proxy:
-    build: .
+    image: ${FCP_IMAGE:-ghcr.nju.edu.cn/sxkiss/openai-fc-proxy:latest}
     container_name: fc-proxy
     ports:
       - "4200:3003"
