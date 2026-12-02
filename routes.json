@@ -1,0 +1,22 @@
+{
+  "services": [
+    {
+      "name": "glm",
+      "base_url": "http://host.docker.internal:8787",
+      "api_key": "sk-local",
+      "models": [
+        "glm5",
+        "glm-5"
+      ],
+      "is_default": true
+    },
+    {
+      "name": "xiaoai",
+      "base_url": "http://host.docker.internal:8788",
+      "api_key": "sk-local",
+      "models": [
+        "super-xiaoai"
+      ]
+    }
+  ]
+}

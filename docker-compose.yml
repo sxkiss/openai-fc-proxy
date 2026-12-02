@@ -1,0 +1,26 @@
+services:
+  fc-proxy:
+    build: .
+    container_name: fc-proxy
+    ports:
+      - "4200:3003"
+    environment:
+      - PORT=3003
+      - UPSTREAM_URL=http://host.docker.internal:8787
+      - ROUTES_FILE=/app/routes.json
+      - FC_RETRY_ENABLED=false
+      - FC_RETRY_MAX=3
+    volumes:
+      - ./routes.json:/app/routes.json:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    restart: unless-stopped
+    networks:
+      - fcnet
+
+networks:
+  fcnet:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.90.0.0/24
